@@ -1,4 +1,4 @@
-# Trio &nbsp;&nbsp;&nbsp;[![Discord](https://img.shields.io/discord/1020905149037813862?label=Discord&logo=discor 
+ 
 Trio    �
 Giriş
 Trio, OpenAPS algoritmasını temel alan ve Trio'ya özel uyarlamalar içeren, iOS için açık kaynaklı bir otomatik insülin dozlama (OS-AID) sistemidir.

@@ -67,6 +67,14 @@ Then launch Xcode and build the Trio app:
 xed .
 ```
 
+### Quick build from this fork (one command):
+
+Requires a Mac with Xcode. Replace `xxxxxxxxxx` with your Apple Developer ID before running.
+
+```
+git clone --branch=main --recurse-submodules https://github.com/yahyakaptan0617-bit/Trio.git && cd Trio && echo 'DEVELOPER_TEAM = xxxxxxxxxx' > ConfigOverride.xcconfig && xed .
+```
+
 ---
 
 ## To build directly in GitHub, without using Xcode:

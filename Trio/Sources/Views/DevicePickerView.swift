@@ -15,13 +15,29 @@ struct DevicePickerView<Entry: DeviceCatalogEntry>: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(AppState.self) private var appState
 
+    @State private var searchText = ""
+
+    /// Matches the query against brand, device name and model line, ignoring case and diacritics.
+    private var filteredEntries: [Entry] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return entries }
+        return entries.filter { entry in
+            [entry.manufacturer.displayName, entry.name, entry.supportedModelsLine ?? ""]
+                .contains { $0.range(of: query, options: [.caseInsensitive, .diacriticInsensitive]) != nil }
+        }
+    }
+
     private var sections: [(manufacturer: DeviceManufacturer, entries: [Entry])] {
-        DeviceCatalog.sections(for: entries)
+        DeviceCatalog.sections(for: filteredEntries)
     }
 
     var body: some View {
         NavigationView {
             List {
+                if sections.isEmpty {
+                    ContentUnavailableView.search(text: searchText)
+                        .listRowBackground(Color.clear)
+                }
                 ForEach(sections, id: \.manufacturer) { section in
                     Section(header: Text(section.manufacturer.displayName)) {
                         ForEach(section.entries) { entry in
@@ -39,6 +55,11 @@ struct DevicePickerView<Entry: DeviceCatalogEntry>: View {
             }
             .scrollContentBackground(.hidden)
             .background(appState.trioBackgroundColor(for: colorScheme))
+            .searchable(
+                text: $searchText,
+                placement: .navigationBarDrawer(displayMode: .automatic),
+                prompt: Text("Search brand or model", comment: "Device picker search prompt")
+            )
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

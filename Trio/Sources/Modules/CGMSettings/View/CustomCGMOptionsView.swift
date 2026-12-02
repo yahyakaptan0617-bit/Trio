@@ -81,6 +81,8 @@ extension CGMSettings {
                             nightscoutSection
                         } else if cgmCurrent.type == .xdrip {
                             xDripConfigurationSection
+                        } else if cgmCurrent.type == .caresens {
+                            careSensConfigurationSection
                         } else if cgmCurrent.type == .simulator {
                             simulatorConfigurationSection
                         }
@@ -198,6 +200,39 @@ extension CGMSettings {
                     .listRowBackground(Color.clear)
                 }
             }
+        }
+
+        /// CareSens Air is relayed: a companion app writes readings tagged `"from": "CareSens"` into the
+        /// shared App Group and Trio reads them (same JSON contract as the xDrip4iOS source).
+        var careSensConfigurationSection: some View {
+            Section(
+                header: Text("CareSens Air"),
+                content: {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Label(
+                            Bundle.main.appGroupSuiteName.map { String(localized: "Group ID: \($0)") }
+                                ?? String(localized: "App Group not set"),
+                            systemImage: "arrow.triangle.2.circlepath"
+                        )
+                        .font(.subheadline)
+
+                        Text(
+                            "Trio does not talk to the sensor directly. A companion app must write CareSens Air readings to the shared App Group for Trio to receive them."
+                        )
+                        .font(.footnote)
+                        .foregroundStyle(Color.secondary)
+                        .lineLimit(nil)
+
+                        Text(
+                            "Only readings tagged as coming from CareSens are used; data from other sources is ignored."
+                        )
+                        .font(.footnote)
+                        .foregroundStyle(Color.secondary)
+                        .lineLimit(nil)
+                    }
+                    .padding(.vertical, 4)
+                }
+            ).listRowBackground(Color.chart)
         }
 
         var xDripConfigurationSection: some View {

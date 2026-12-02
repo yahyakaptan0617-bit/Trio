@@ -81,6 +81,14 @@ import UIKit
         }
     }
 
+    @Test("CareSens Air is a native relay entry under i-SENS and is selectable") func testCareSensEntry() {
+        let entry = DeviceCatalog.cgmEntry(id: CGMType.caresens.rawValue)
+        #expect(entry?.cgmType == .caresens)
+        #expect(entry?.managerType == nil, "CareSens is an App Group relay, not a LoopKit manager")
+        #expect(entry?.manufacturer == .isens)
+        #expect(entry?.isSelectableInPicker == true)
+    }
+
     // MARK: - Picker presentation
 
     @Test("The 'none' CGM is in the catalog but never offered in the picker") func testNoneIsNotSelectable() {

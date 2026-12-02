@@ -334,7 +334,8 @@ extension Home {
                 case .nightscout,
                      .none,
                      .simulator,
-                     .xdrip:
+                     .xdrip,
+                     .caresens:
                     CGMSettings.CustomCGMOptionsView(
                         resolver: self.resolver,
                         state: state.cgmStateModel,

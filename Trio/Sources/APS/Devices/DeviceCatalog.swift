@@ -39,6 +39,7 @@ enum DeviceCatalog {}
 enum DeviceManufacturer: CaseIterable {
     case abbott
     case dexcom
+    case isens
     case insulet
     case medtronic
     case medtrum
@@ -53,6 +54,7 @@ enum DeviceManufacturer: CaseIterable {
         switch self {
         case .abbott: return "Abbott"
         case .dexcom: return "Dexcom"
+        case .isens: return "i-SENS"
         case .insulet: return "Insulet"
         case .medtronic: return "Medtronic"
         case .medtrum: return "Medtrum"
@@ -372,6 +374,14 @@ extension DeviceCatalog {
             manufacturer: .dexcom,
             name: "Dexcom G7 / ONE+",
             icon: .uiBundle(identifier: "org.loopkit.G7SensorKitUI", asset: "g7")
+        ),
+
+        // Relay, not a native BLE driver: readings arrive from a companion app via the App Group.
+        CGMCatalogEntry(
+            .native(.caresens),
+            manufacturer: .isens,
+            name: "CareSens Air",
+            supportedModels: ["App Group relay"]
         ),
 
         CGMCatalogEntry(

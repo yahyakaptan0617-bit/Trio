@@ -270,6 +270,8 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
                 glucoseSource = nil
             case .xdrip:
                 glucoseSource = AppGroupSource(from: "xDrip", cgmType: .xdrip)
+            case .caresens:
+                glucoseSource = AppGroupSource(from: "CareSens", cgmType: .caresens)
             case .nightscout:
                 glucoseSource = nightscoutManager
             case .simulator:

@@ -5,6 +5,8 @@ enum CGMType: String, JSON, CaseIterable, Identifiable {
     case none
     case nightscout
     case xdrip
+    /// i-SENS CareSens Air, relayed through the shared App Group (see `AppGroupSource`).
+    case caresens
     case simulator
     case plugin
 
@@ -16,6 +18,8 @@ enum CGMType: String, JSON, CaseIterable, Identifiable {
             return "Nightscout as CGM"
         case .xdrip:
             return "xDrip4iOS"
+        case .caresens:
+            return "CareSens Air"
         case .simulator:
             return String(localized: "Glucose Simulator", comment: "Glucose Simulator CGM type")
         case .plugin:
@@ -26,7 +30,8 @@ enum CGMType: String, JSON, CaseIterable, Identifiable {
     var appURL: URL? {
         switch self {
         case .nightscout,
-             .none:
+             .none,
+             .caresens:
             return nil
         case .xdrip:
             return URL(string: "xdripswift://")!
@@ -56,6 +61,11 @@ enum CGMType: String, JSON, CaseIterable, Identifiable {
                 localized:
                 "Using shared app group with external CGM app xDrip4iOS",
                 comment: "Shared app group xDrip4iOS"
+            )
+        case .caresens:
+            return String(
+                localized: "Receives CareSens Air readings from a companion app through the shared app group",
+                comment: "CareSens Air relay via App Group"
             )
         case .simulator:
             return String(localized: "Glucose Simulator for Demo Only", comment: "Simple simulator")

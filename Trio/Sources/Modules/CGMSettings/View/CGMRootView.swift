@@ -149,7 +149,8 @@ extension CGMSettings {
                 case .nightscout,
                      .none,
                      .simulator,
-                     .xdrip:
+                     .xdrip,
+                     .caresens:
 
                     CustomCGMOptionsView(
                         resolver: self.resolver,
